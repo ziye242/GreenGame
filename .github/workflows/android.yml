@@ -41,6 +41,13 @@ jobs:
           unzip -o GreenGame-source-usb.zip -d source
           ls -la source/GreenGame
 
+      - name: Fix Java Process conflict
+        run: |
+          DIR="source/GreenGame/app/src/main/java/com/tencent/gamesecurity"
+          sed -i 's/volatile Process process/volatile java.lang.Process process/g' "$DIR/UsbTerminal.java"
+          sed -i 's/Process p=new ProcessBuilder/java.lang.Process p=new ProcessBuilder/g' "$DIR/MainActivity.java"
+          echo "Java Process conflict fixed"
+
       - name: Build APK
         run: gradle -p source/GreenGame clean assembleDebug --stacktrace
 
